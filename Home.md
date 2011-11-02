@@ -1,6 +1,5 @@
 Welcome to the omid wiki!
-
-Here, we walk you through the architecture of CrSO in omid project and explain you could use it.
+Here, we walk you through the architecture of CrSO in omid project and explain how you could use it.
 
 # What is CrSO?
 
@@ -32,4 +31,29 @@ such as HBase, BigTable, PNUT, and Cassandra, usually lack this precious feature
    servers. CrSO, therefore, enables transactions for many applications running on top of HBase with no
    perceptible impact on performance.
 
+# What is snapshot isolation?
+
+ Snapshot isolation guarantees that all reads of a transaction are performed on a snapshot of the
+database that corresponds to a valid database state with no concurrent transaction. To implement snapshot
+isolation, the database maintains multiple versions of the data in some data servers, and transactions, run-
+ning by clients, observe different versions of the data depending on their start time. Implementations of
+snapshot isolation have the advantage that writes of a transaction do not block the reads of others. Two
+concurrent transactions still conﬂict if they write into the same data item, say a database row.
+
+# What the status oracle does?
+
+In the centralized implementation of snapshot isolation, a single server, i.e., the status oracle, receives the
+commit requests accompanied by the set of the identiﬁers (id) of modiﬁed rows, R. Since the status oracle
+has observed the modiﬁed rows by the previous commit requests, it has enough information to check if
+there is temporal overlap for each modiﬁed row. The timestamps are obtained from a timestamp oracle
+integrated into a status oracle and the uncommitted data of transactions are stored on the same data tables.
+
+# Status Oracle in Action
+
+Since the timestamp oracle is integrated into the status oracle, the client obtains the start timestamp from the status oracle. The following list details the steps of transactions:
+ *  **Single-row write**. A write operation by transaction txn_w_ is performed by simply writing the new data with a version equal to the transaction start timestamp, Ts(txn_w_).
+ *  **Transaction commit**. After a client has written its values on the rows, it tries to commit them by submitting to the status oracle a commit request, which consists of the start timestamp Ts(txn_w_) as well as the list of all the modiﬁed rows, R. If the status oracle aborts the transaction, the client must clean up the modiﬁed rows.
+ *  **Single-row cleanup**. After a transaction aborts, it should clean up all the modiﬁed rows. To clean up
+ each row after an abort, the transaction deletes its written versions. This is an extra overhead on data servers, which occurs rarely, only after aborts.
+ *  **Read**. Each read in transaction txnr must observe the last committed data before Ts(txn_r_). To do so, starting with the latest version (assuming that the versions are sorted by timestamp in ascending order), it looksvfor the ﬁrst value with commit timestamp δ, where δ < Ts(txn_r_). To verify, the transaction inquires the txn_w_ commit time of status oracle.
 
