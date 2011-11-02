@@ -1,4 +1,4 @@
-Welcome to the omid wiki!
+Welcome to the omid wiki! Omid stands for Optimistically transaction Management In Data stores.
 Here, we walk you through the architecture of CrSO in omid project and explain how you could use it.
 
 # What is CrSO?
