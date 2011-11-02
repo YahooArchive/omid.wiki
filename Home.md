@@ -48,7 +48,14 @@ has observed the modiﬁed rows by the previous commit requests, it has enough i
 there is temporal overlap for each modiﬁed row. The timestamps are obtained from a timestamp oracle
 integrated into a status oracle and the uncommitted data of transactions are stored on the same data tables.
 
-# Status Oracle in Action
+For each transaction, the status oracle server sends/receives the following main messages:
+
+* Timestamp Request/Timestamp Response,
+* isCommitted Query/isCommitted Response,
+* Commit Request/Commit Response,
+* Abort Cleaned-up.
+
+# Status Oracle in action
 
 Since the timestamp oracle is integrated into the status oracle, the client obtains the start timestamp from the status oracle. The following list details the steps of transactions:
 
