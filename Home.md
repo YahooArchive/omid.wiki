@@ -38,7 +38,7 @@ such as HBase, BigTable, PNUT, and Cassandra, usually lack this precious feature
  Snapshot isolation guarantees that all reads of a transaction are performed on a snapshot of the
 database that corresponds to a valid database state with no concurrent transaction. To implement snapshot
 isolation, the database maintains multiple versions of the data in some data servers, and transactions, 
-running by clients, observe different versions of the data depending on their start time. Implementations of
+running by clients, observe different versions of the data depending on their start time. For example, transaction txn_n_ reads the modifications made by the transaction txn_o_, but not the ones made by the concurrent transaction txn_c_ because txn_c_ is not committed when txn_n_ starts. Implementations of
 snapshot isolation have the advantage that writes of a transaction do not block the reads of others. Two
 concurrent transactions still conﬂict if they write into the same data item, say a database row.
 
@@ -61,6 +61,7 @@ For each transaction, the status oracle server sends/receives the following main
 
 Since the timestamp oracle is integrated into the status oracle, the client obtains the start timestamp from the status oracle. The following list details the steps of transactions:
 
+* **Transaction start** Before performing any read or write, the client obtains a start timestamp from the status oracle.
 *  **Single-row write**. A write operation by transaction txn_w_ is performed by simply writing the new data with a version equal to the transaction start timestamp, Ts(txn_w_).
 *  **Transaction commit**. After a client has written its values on the rows, it tries to commit them by submitting to the status oracle a commit request, which consists of the start timestamp Ts(txn_w_) as well as the list of all the modiﬁed rows, R. If the status oracle aborts the transaction, the client must clean up the modiﬁed rows.
 *  **Single-row cleanup**. After a transaction aborts, it should clean up all the modiﬁed rows. To clean up
