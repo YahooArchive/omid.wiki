@@ -6,7 +6,7 @@ Here, we walk you through the architecture of CrSO in omid project and explain h
 CrSO adds lock-free transactional support on top of HBase. CrSO beneﬁts from a centralized scheme in
 which a single server, called status oracle, monitors the modiﬁed rows by transactions and use that to detect
 write-write conﬂicts. HBase clients in CrSO maintain a read-only copy of transaction commit times to
-reduce the load on the status oracle, make it scalable up to 50,000 transactions per second (TPS).
+reduce the load on the status oracle, making it scalable up to 50,000 transactions per second (TPS).
 
 # Why transactions?
 
