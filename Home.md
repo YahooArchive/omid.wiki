@@ -67,3 +67,8 @@ Since the timestamp oracle is integrated into the status oracle, the client obta
  each row after an abort, the transaction deletes its written versions. This is an extra overhead on data servers, which occurs rarely, only after aborts.
 *  **Single-row Read**. Each read in transaction txnr must observe the last committed data before Ts(txn_r_). To do so, starting with the latest version (assuming that the versions are sorted by timestamp in ascending order), it looks for the ﬁrst value with commit timestamp δ, where δ < Ts(txn_r_). To verify, the transaction inquires the txn_w_ commit time of status oracle.
 
+# Contributors
+
+Daniel Gómez Ferro (dgomezferro@yahoo.com)
+Flavio Junqueira (fpj@apache.com)
+Maysam Yabandeh
