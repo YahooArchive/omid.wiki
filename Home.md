@@ -110,8 +110,8 @@ The core architecture of the software is described in more detail here: [Technic
 
 # Contributors
 
-* Ivan B. Kelly
 * Daniel Gómez Ferro (dgomezferro@yahoo.com)
 * Flavio Junqueira (fpj@apache.com)
-* Benjamin Reed
+* Benjamin Reed (... at yahoo-inc.com)
+* Ivan B. Kelly (... at yahoo-inc.com)
 * Maysam Yabandeh (firstname at yahoo-inc.com)
