@@ -35,8 +35,8 @@ such as HBase, BigTable, PNUT, and Cassandra, usually lack this precious feature
 
  Snapshot isolation guarantees that all reads of a transaction are performed on a snapshot of the
 database that corresponds to a valid database state with no concurrent transaction. To implement snapshot
-isolation, the database maintains multiple versions of the data in some data servers, and transactions, run-
-ning by clients, observe different versions of the data depending on their start time. Implementations of
+isolation, the database maintains multiple versions of the data in some data servers, and transactions, 
+running by clients, observe different versions of the data depending on their start time. Implementations of
 snapshot isolation have the advantage that writes of a transaction do not block the reads of others. Two
 concurrent transactions still conﬂict if they write into the same data item, say a database row.
 
