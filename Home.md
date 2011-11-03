@@ -105,7 +105,7 @@ To use HBase transactional support the relevant interfaces are `TransactionManag
 
 # Architecture
 
-The core architecture of the software is described in more detail here: [Technical Details](https://github.com/dgomezferro/omid/wiki/Technical-Details)
+The core architecture of the software is described in more detail here: [Technical Details](https://github.com/dgomezferro/omid/wiki/Technical-Details). Some experimental results could also be found here: [Experimental Results](https://github.com/dgomezferro/omid/wiki/Experiments).
 
 # Contributors
 
