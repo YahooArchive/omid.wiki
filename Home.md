@@ -1,4 +1,4 @@
-Welcome to the omid wiki! Omid stands for Optimistically transaction Management In Data stores.
+Welcome to the omid wiki! Omid, which stands for Optimistically transaction Management In Data stores, is an open-source project started at Yahoo!.
 Here, we walk you through the architecture of CrSO in omid project and explain how you could use it.
 
 # What is CrSO?
@@ -45,6 +45,31 @@ running by clients, observe different versions of the data depending on their st
 snapshot isolation have the advantage that writes of a transaction do not block the reads of others. Two
 concurrent transactions still conﬂict if they write into the same data item, say a database row.
 
+# API usage
+
+To use HBase transactional support the relevant interfaces are `TransactionManager` and `TransactionalTable`, both in
+`com.yahoo.omid.client`. The common use case is to start a new transaction with `TransactionState txn1 = transactionManager.beginTransaction()`, then use this transaction to perform different HBase operations, like `transactionalTable.put(txn1, putOperation)` and finally commit it `transactionManager.tryCommit(txn1)`.
+
+
+         Configuration conf = HBaseConfiguration.create();
+         TransactionManager tm = new TransactionManager(conf);
+         TransactionalTable tt = new TransactionalTable(conf, TEST_TABLE);
+         
+         TransactionState t1 = tm.beginTransaction();
+
+         Put put = new Put(row);
+         putt.add(fam, col, data);
+         tt.put(t1, p);
+         
+         ResultScanner rs = tt.getScanner(t1, new Scan().setStartRow(startrow).setStopRow(stoprow));
+         Result r = rs.next();
+         while (r != null) {
+            ...
+            r = rs.next();
+         }
+         tm.tryCommit(t1);
+
+
 # What the status oracle does?
 
 In the centralized implementation of snapshot isolation, a single server, i.e., the status oracle, receives the
@@ -79,31 +104,7 @@ Similar to Percolator, hbase-trx runs a 2PC algorithm to detect write-write conf
 In the case of a client failure after a commit preparation has been sent to a data server, the transaction will eventually be applied optimistically after a timeout, regardless of the correct status of the transaction. This could lead to inconsistency in the database. To resolve this issue, hbase-trx would require a global transaction status oracle similar to that presented in this project.
 hbase-trx does not use the timestamp attribute of HBase fields; transaction ids are randomly generated integers. Consequently, hbase-trx is unable to offer snapshot isolation, as there is no fixed order in which transactions are written to the database.
 
-# API usage
-
-To use HBase transactional support the relevant interfaces are `TransactionManager` and `TransactionalTable`, both in
-`com.yahoo.omid.client`. The common use case is to start a new transaction with `TransactionState txn1 = transactionManager.beginTransaction()`, then use this transaction to perform different HBase operations, like `transactionalTable.put(txn1, putOperation)` and finally commit it `transactionManager.tryCommit(txn1)`.
-
-
-         Configuration conf = HBaseConfiguration.create();
-         TransactionManager tm = new TransactionManager(conf);
-         TransactionalTable tt = new TransactionalTable(conf, TEST_TABLE);
-         
-         TransactionState t1 = tm.beginTransaction();
-
-         Put put = new Put(row);
-         putt.add(fam, col, data);
-         tt.put(t1, p);
-         
-         ResultScanner rs = tt.getScanner(t1, new Scan().setStartRow(startrow).setStopRow(stoprow));
-         Result r = rs.next();
-         while (r != null) {
-            ...
-            r = rs.next();
-         }
-         tm.tryCommit(t1);
-
-# Architecture
+# CrSO Architecture
 
 The core architecture of the software is described in more detail here: [Technical Details](https://github.com/dgomezferro/omid/wiki/Technical-Details). Some experimental results could also be found here: [Experimental Results](https://github.com/dgomezferro/omid/wiki/Experiments).
 
