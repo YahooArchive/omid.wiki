@@ -5,9 +5,11 @@
 On the above diagram we can see Omid's architecture, which is composed by a central server (the Status Oracle), a set of nodes
 working as a Write Ahead Log (WAL) and the Client that communicates with both the Status Oracle and the HBase cluster. As we can see neither the Status Oracle nor the HBase Cluster know about each other.
 
-# Packages
+# Code Overview
 
-The project is organized on two main packages, `com.yahoo.omid.tso` and `com.yahoo.omid.client`. They correspond to the Status Oracle and the HBase client API respectively.
+The project is organized on two main packages, `com.yahoo.omid.tso` and `com.yahoo.omid.client`. They correspond to the Status Oracle and the HBase client API respectively. The main server's class is `TSOHandler`, which handles all the clients' requests as the name implies. The shared buffer described in the next section is implemented by `TSOSharedMessageBuffer` and `TSOBuffer`.
+
+The client side communication with the server is done in `TSOClient`
 
 # Communication
 
