@@ -1,4 +1,5 @@
 Here we present some experimental results performed on machines with 2.13 GHz Dual-Core Intel(R) Xeon(R) processor, 2 MB cache, and 4 GB memory.
+We defined three types of transactions: (i) _ReadTxn_: where all operations only read, (ii) _WriteTxn_: where all operations only write, and (iii) _ComplexTxn_: consists of half read and half write operations. Each transaction operates on **n** rows, where **n** is a uniform random number between 0 and 20. Based on these types of transactions, we define four workloads: (i) _Read-only_: includes _ReadTxn_ transactions,                                                        (ii) _Write-only_: comprises _WriteTxn_ transactions,(iii) _Complex-only_: consists of _ComplexTxn_ transactions,and (iv) _Mixed_: consists of half _ReadTxn_ and half _ComplexTxn_ transactions.                         
 
 # Replication Cost
 
@@ -40,14 +41,6 @@ ReBase, on the other hand, has a high overhead under the write workload and yet 
 d write operations. Due to the very high latency of the read operations in our setting (38.8 ms) compared to write latency (1.13 ms), the low performance of read operations dominates, and
 the overhead of write operations in ReBase, hence, does not make a tangible impact on the overall performance.
 ![Omid's architecture](http://dgomezferro.github.com/omid/img/complexonly.latency-vs-throughput.gif)     ![Omid's architecture](http://dgomezferro.github.com/omid/img/mixed.latency-vs-throughput.gif)           
-# Workload Details                                                                                       
-We defined three types of transactions:
-(i) _ReadTxn_: where all operations only read,  
-(ii) _WriteTxn_: where all operations only write,                                                        
-and (iii) _ComplexTxn_: consists of half read and half write operations.                                 
-Each transaction operates on **n** rows, where **n** is a uniform random number between 0 and 20.        
-Based on these types of transactions, we define four workloads:                                          
-(i) _Read-only_: includes _ReadTxn_ transactions,                                                        (ii) _Write-only_: comprises _WriteTxn_ transactions,(iii) _Complex-only_: consists of _ComplexTxn_ transactions,and (iv) _Mixed_: consists of half _ReadTxn_ and half _ComplexTxn_ transactions.                         
 
 
 # Micro-benchmarks 
