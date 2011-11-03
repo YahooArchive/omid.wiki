@@ -46,7 +46,7 @@ In the centralized implementation of snapshot isolation, a single server, i.e., 
 commit requests accompanied by the set of the identiﬁers (id) of modiﬁed rows, R. Since the status oracle
 has observed the modiﬁed rows by the previous commit requests, it has enough information to check if
 there is temporal overlap for each modiﬁed row. The timestamps are obtained from a timestamp oracle
-integrated into a status oracle and the uncommitted data of transactions are stored on the same data tables.
+integrated into the status oracle and the uncommitted data of transactions are stored on the same data tables.
 
 For each transaction, the status oracle server sends/receives the following main messages:
 
