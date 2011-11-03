@@ -69,6 +69,8 @@ Since the timestamp oracle is integrated into the status oracle, the client obta
 
 # Contributors
 
+* Ivan B. Kelly
 * Daniel Gómez Ferro (dgomezferro@yahoo.com)
 * Flavio Junqueira (fpj@apache.com)
+* Benjamin Reed
 * Maysam Yabandeh (firstname at yahoo-inc.com)
