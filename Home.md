@@ -8,6 +8,9 @@ which a single server, called status oracle, monitors the modiﬁed rows by tran
 write-write conﬂicts. HBase clients in CrSO maintain a read-only copy of transaction commit times to
 reduce the load on the status oracle, making it scalable up to 50,000 transactions per second (TPS).
 
+
+![Omid's architecture](http://dgomezferro.github.com/omid/img/omid.arch.gif)
+
 # Why transactions?
 
 A transaction comprises a unit of work against a database, which must either entirely complete (i.e., commit)
