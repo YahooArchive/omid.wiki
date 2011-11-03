@@ -33,6 +33,8 @@ such as HBase, BigTable, PNUT, and Cassandra, usually lack this precious feature
 
 # What is snapshot isolation?
 
+![Snapshot Isolation Example](http://dgomezferro.github.com/omid/img/SI.png)
+
  Snapshot isolation guarantees that all reads of a transaction are performed on a snapshot of the
 database that corresponds to a valid database state with no concurrent transaction. To implement snapshot
 isolation, the database maintains multiple versions of the data in some data servers, and transactions, 
