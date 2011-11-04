@@ -111,7 +111,7 @@ The core architecture of the software is described in more detail here: [Technic
 # Contributors
 
 * Daniel Gómez Ferro (dgomezferro@yahoo.com)
-* Flavio Junqueira (fpj@apache.com)
+* Flavio Junqueira (fpj@apache.org)
 * Ivan B. Kelly (... at yahoo-inc.com)
 * Benjamin Reed (... at yahoo-inc.com)
 * Maysam Yabandeh (firstname at yahoo-inc.com)
