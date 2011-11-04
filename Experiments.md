@@ -24,7 +24,9 @@ Moreover, we consider the heaviest workload, which is _write-only_. With more re
 reases (mostly due to the buffering delay at the status oracle) with only marginal improvement in throughput (51K TPS). _Rep-disabled_ in the figure represents the results of the same experiment with the difference that the client replication is disabled. The difference indicates that the replication only marginally decreases the throughput that CrSO could deliver.
 
 # Overhead on HBase
-![Omid's architecture](http://dgomezferro.github.com/omid/img/readonly.latency-vs-throughput.png)Here, we evaluate the integrated prototypes to measure the overhead of transactional support on the data store.
+![Omid's architecture](http://dgomezferro.github.com/omid/img/readonly.latency-vs-throughput.png)
+
+Here, we evaluate the integrated prototypes to measure the overhead of transactional support on the data store.
 HBase is initially loaded with a table of size 100 GB comprising 100M rows. Since the allocated memory to each HBase process is 3 GB, this table size ensures that the data does not fit into the memory of data servers. A random read, therefore, causes an IO from either a local or remote hard disk. This setup makes random read operations much more expensive than random writes. This is not necessarily the case for all setups. For example, in a system that read operations are mostly sequential rather than random, most of read requests will be serviced from memory and hence are less expensive than writes. The same appliesto in-memory databases where the reads are entirely serviced from memory. In such systems, since the write operations are the main bottleneck, the ReBase overhead of writing the commit timestamp into the modified rows makes a more profound negative impact on the overall performance. Since the main purpose of this experiment is evaluating CrBase, which does not impose this overhead for write operations, we leave experimenting with such setups for future work. Figure above depicts the performance of the systems when increasing the number of clients from 1 to 5, 10, 20, 40, 80, 160, 320, and 640. We repeat each experiment five times and report on the average and varia
 nce in the figure.
 The HBase integration with ReTSO and CrSO is denoted ReBase and CrBase, respectively.                    As expected, the scalability of three systems under _read-only_ workload is fairly the same, with the difference that ReBase and CrBase have a slightly higher latency due to contacting the status oracle for sta
@@ -40,7 +42,10 @@ we see the same scalability in CrBase as in HBase.
 ReBase, on the other hand, has a high overhead under the write workload and yet negligible overhead under the read workload. Its performance under a mixed workload, then, highly depends on proportion of read an
 d write operations. Due to the very high latency of the read operations in our setting (38.8 ms) compared to write latency (1.13 ms), the low performance of read operations dominates, and
 the overhead of write operations in ReBase, hence, does not make a tangible impact on the overall performance.
-![Omid's architecture](http://dgomezferro.github.com/omid/img/complexonly.latency-vs-throughput.png)     ![Omid's architecture](http://dgomezferro.github.com/omid/img/mixed.latency-vs-throughput.png)           
+
+![Omid's architecture](http://dgomezferro.github.com/omid/img/complexonly.latency-vs-throughput.png)    
+
+![Omid's architecture](http://dgomezferro.github.com/omid/img/mixed.latency-vs-throughput.png)           
 
 
 # Micro-benchmarks 
