@@ -1,6 +1,6 @@
 # Architecture
 
-![Omid's architecture](http://dgomezferro.github.com/omid/img/omid.arch.gif)
+![Omid's architecture](http://dgomezferro.github.com/omid/img/omid.arch2.gif)
 
 On the above diagram we can see Omid's architecture, which is composed by a centralized server (the Status Oracle), a set of nodes
 working as a Write Ahead Log (WAL) and the Client that communicates with both the Status Oracle and the HBase cluster. We use BookKeeper for efficient replication of WAL on multiple remote nodes (Bookies). As we can see the Status Oracle and the HBase Cluster do not know about each other.
