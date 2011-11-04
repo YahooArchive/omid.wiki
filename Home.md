@@ -9,7 +9,7 @@ write-write conﬂicts. HBase clients in CrSO maintain a read-only copy of trans
 reduce the load on the status oracle, making it scalable up to 50,000 transactions per second (TPS).
 
 
-![Omid's architecture](http://dgomezferro.github.com/omid/img/omid.arch.gif)
+![Omid's architecture](http://dgomezferro.github.com/omid/img/omid.arch2.gif)
 
 # Why transactions?
 
