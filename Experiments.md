@@ -40,7 +40,7 @@ we see the same scalability in CrBase as in HBase.
 ReBase, on the other hand, has a high overhead under the write workload and yet negligible overhead under the read workload. Its performance under a mixed workload, then, highly depends on proportion of read an
 d write operations. Due to the very high latency of the read operations in our setting (38.8 ms) compared to write latency (1.13 ms), the low performance of read operations dominates, and
 the overhead of write operations in ReBase, hence, does not make a tangible impact on the overall performance.
-![Omid's architecture](http://dgomezferro.github.com/omid/img/complexonly.latency-vs-throughput.gif)     ![Omid's architecture](http://dgomezferro.github.com/omid/img/mixed.latency-vs-throughput.gif)           
+![Omid's architecture](http://dgomezferro.github.com/omid/img/complexonly.latency-vs-throughput.png)     ![Omid's architecture](http://dgomezferro.github.com/omid/img/mixed.latency-vs-throughput.png)           
 
 
 # Micro-benchmarks 
