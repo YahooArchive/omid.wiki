@@ -115,3 +115,7 @@ The core architecture of the software is described in more detail here: [Technic
 * Ivan B. Kelly (... at yahoo-inc.com)
 * Benjamin Reed (... at yahoo-inc.com)
 * Maysam Yabandeh (firstname at yahoo-inc.com)
+
+# Contact
+
+* omid-project@googlegroups.com Users and developers mailing list
