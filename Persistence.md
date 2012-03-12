@@ -8,7 +8,8 @@ It is part of future work to:
 
 * Implement other backends, such as one that uses a file system;
 * Implement snapshotting;
-* Implement ledger rolling.
+* Implement ledger rolling;
+* Extend the set of test cases.
 
 Minor tasks are to:
 
