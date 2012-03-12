@@ -2,6 +2,8 @@ The initial persistence mechanism implemented uses bookkeeper (http://zookeeper.
 
 This implementation also uses ZooKeeper for locking an instance of TSO. This feature enables us to have a single TSOServer instance exercising at a time.  
 
+To enable this feature, it is sufficient to set the ZKSERVERS variable with the names of ZooKeeper servers. If this variable is not set, then the systems understands as if persistence is not necessary. We should consider making it explicit.
+
 It is part of future work to:
 
 * Implement other backends, such as one that uses a file system;
