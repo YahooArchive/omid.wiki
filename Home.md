@@ -9,7 +9,7 @@ write-write conﬂicts. HBase clients in CrSO maintain a read-only copy of trans
 reduce the load on the status oracle, making it scalable up to 50,000 transactions per second (TPS).
 
 
-![Omid's architecture](http://yahoo.github.com/omid/img/omid.arch2.gif)
+![Omid's architecture](http://yahoo.github.com/omid/images/omid.arch2.gif)
 
 # Why transactions?
 
@@ -36,7 +36,7 @@ such as HBase, BigTable, PNUT, and Cassandra, usually lack this precious feature
 
 # What is snapshot isolation?
 
-![Snapshot Isolation Example](http://yahoo.github.com/omid/img/SI.png)
+![Snapshot Isolation Example](http://yahoo.github.com/omid/images/SI.png)
 
  Snapshot isolation guarantees that all reads of a transaction are performed on a snapshot of the
 database that corresponds to a valid database state with no concurrent transaction. To implement snapshot
