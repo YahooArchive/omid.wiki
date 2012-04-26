@@ -8,4 +8,4 @@ The benefit of the former is simplicity. However, depending on the workload, it 
 
 # References
 
-[1] Daniel Gómez Ferro, Maysam Yabandeh, [A Critique of Snapshot Isolation](http://dl.acm.org/citation.cfm?id=2168836.2168853)A critique of snapshot isolation, EuroSys, 2012.
+[1] Daniel Gómez Ferro, Maysam Yabandeh, [A Critique of Snapshot Isolation](http://dl.acm.org/citation.cfm?id=2168836.2168853), EuroSys, 2012.
