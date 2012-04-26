@@ -108,6 +108,10 @@ hbase-trx does not use the timestamp attribute of HBase fields; transaction ids 
 
 The core architecture of the software is described in more detail here: [Technical Details](https://github.com/yahoo/omid/wiki/Technical-Details). Some experimental results could also be found here: [Experimental Results](https://github.com/yahoo/omid/wiki/Experiments).
 
+# How about serializability?
+
+The serializablity is provided in the [readWrite](https://github.com/yahoo/omid/tree/readWrite) branch. Check out the details [here](https://github.com/yahoo/omid/wiki/Serializability).
+
 # Contributors
 
 * Daniel Gómez Ferro (dgomezferro@yahoo.es)
