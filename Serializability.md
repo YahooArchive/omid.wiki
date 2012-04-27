@@ -2,7 +2,7 @@ The default isolation level in Omid is Snapshot Isolation, which is also impleme
 
 We implement two approaches to provide serializability:
 1. Adding read-write conflict checking to the write-write conflict checking of Snapshot Isolation
-2. Checking for only read-write conflicts
+2. Preventing only read-write conflicts
 
 The benefit of the former is simplicity. However, depending on the workload, it could cause a higher abort rate since some more transactions are aborted due to read-write conflicts. We, nevertheless, prove that checking for read-write conflicts alone is sufficient to provide serializability [\[1\]](http://dl.acm.org/citation.cfm?id=2168836.2168853). We, therefore, implement also the latter approach that prevents only the read-write conflicts. The implementation details could be found [here](https://github.com/yahoo/omid/wiki/readWrite)
 
