@@ -18,14 +18,21 @@ You must run the Status Oracle in one server of your cluster. You can either use
 
 Omid's clients use the usual `hbase-site.xml` for configuration, it needs two additional parameters
 
-    <property>
-     <name>tso.host</name>
-     <value> the.host.you.run.the.status.oracle.on </value>
-    </property>
-    <property>
-      <name>tso.port</name>
-      <value> the.port.you.chose.for.the.status.oracle </value>
-    </property>
+    <configuration>
+     <property>
+      ...
+      Hbase configuration properties
+      ....
+     </property>
+     <property>
+      <name>tso.host</name>
+      <value> the.host.you.run.the.status.oracle.on </value>
+     </property>
+     <property>
+       <name>tso.port</name>
+       <value> the.port.you.chose.for.the.status.oracle </value>
+     </property>
+    </configuration>
 
 ## Usage
 
