@@ -8,17 +8,23 @@ To install Omid, just download an unpack the repository. Under the main director
 
 Now you can add a dependency on `Omid-0.0.1-SNAPSHOT` on your project if you are using maven, otherwise just point to the jar created in `target` from your application's classpath.
 
+## Running the Status Oracle
+
+You must run the Status Oracle in one server of your cluster. You can either use the script provided in the repository under `bin/omid.sh` or run directly the class TSOServer:
+
+    $ java -cp ./target/Omid-0.0.1-SNAPSHOT.jar com.yahoo.omid.tso.TSOServer <port>
+
 ## Configuration
 
 Omid's clients use the usual `hbase-site.xml` for configuration, it needs two additional parameters
 
     <property>
      <name>tso.host</name>
-     <value>tso.your.cluster.com</value>
+     <value> the.host.you.run.the.status.oracle.on </value>
     </property>
     <property>
       <name>tso.port</name>
-      <value>1234</value>
+      <value> the.port.you.chose.for.the.status.oracle </value>
     </property>
 
 ## Usage
