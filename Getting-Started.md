@@ -53,7 +53,7 @@ If this number is not bounded or you don't want risk it, we provide a custom com
 
 ### Configuration
 
-You must make sure the Omid jar is available to all region servers and add this to your hbase-site.xml (to the one the HBase servers use):
+You must make sure the Omid jar is available to all region servers and add this to your hbase-site.xml (the one the HBase servers use):
 
     <property>
       <name>hbase.coprocessor.region.classes</name>
