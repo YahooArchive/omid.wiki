@@ -6,7 +6,7 @@ To install Omid, just download an unpack the repository. Under the main director
 
     $ mvn install
 
-Now you can add a dependency on `Omid-0.0.1-SNAPSHOT` on your project if you are using maven.
+Now you can add a dependency on `Omid-0.0.1-SNAPSHOT` on your project if you are using maven, otherwise just point to the jar created in `target` from your application's classpath.
 
 ## Configuration
 
