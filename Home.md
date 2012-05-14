@@ -1,6 +1,10 @@
 Welcome to the omid wiki! Omid, which stands for Optimistically transaction Management In Data stores, is an open-source project started at Yahoo!.
 Here, we walk you through the architecture of CrSO in omid project and explain how you could use it.
 
+# Usage
+
+If you want to skip to a hands on approach to Omid, please read [Getting Started](https://github.com/yahoo/omid/wiki/Getting-Started). Here we detail the high level architecture of the system and the problems we had to solve.
+
 # What is CrSO?
 
 CrSO adds lock-free transactional support on top of HBase. CrSO beneﬁts from a centralized scheme in
@@ -44,10 +48,6 @@ isolation, the database maintains multiple versions of the data in some data ser
 running by clients, observe different versions of the data depending on their start time. For example, transaction txn_n_ reads the modifications made by the transaction txn_o_, but not the ones made by the concurrent transaction txn_c_ because txn_c_ is not committed when txn_n_ starts. Implementations of
 snapshot isolation have the advantage that writes of a transaction do not block the reads of others. Two
 concurrent transactions still conﬂict if they write into the same data item, say a database row.
-
-# Usage
-
-To start using Omid, please read [Getting Started](https://github.com/yahoo/omid/wiki/Getting-Started).
 
 # What the status oracle does?
 
