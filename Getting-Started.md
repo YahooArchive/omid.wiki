@@ -45,3 +45,17 @@ To use HBase transactional support the relevant interfaces are `TransactionManag
          }
          tm.tryCommit(t1);
 
+## Garbage Collection
+
+If you know the maximum number of concurrent transactions that could be modifying a data item at the same time, you could set the maximum number of versions HBase will store to that number (plus some threshold), because Omid needs to have access to that many versions to guarantee Snapshot Isolation.
+
+If this number is not bounded or you don't want risk it, we provide a custom compacter that uses HBase's Coprocessors. You should set the maximum number of versions to infinity (Long.MAX_VALUE) and our compactertakes care of deleting the versions not needed anymore.
+
+### Configuration
+
+You must make sure the Omid jar is available to all region servers and add this to your hbase-site.xml (to the one the HBase servers use):
+
+    <property>
+      <name>hbase.coprocessor.region.classes</name>
+      <value>com.yahoo.omid.client.regionserver.Compacter</value>
+    </property>
