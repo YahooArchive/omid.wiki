@@ -45,30 +45,9 @@ running by clients, observe different versions of the data depending on their st
 snapshot isolation have the advantage that writes of a transaction do not block the reads of others. Two
 concurrent transactions still conﬂict if they write into the same data item, say a database row.
 
-# API usage
+# Usage
 
-To use HBase transactional support the relevant interfaces are `TransactionManager` and `TransactionalTable`, both in
-`com.yahoo.omid.client`. The common use case is to start a new transaction with `TransactionState txn1 = transactionManager.beginTransaction()`, then use this transaction to perform different HBase operations, like `transactionalTable.put(txn1, putOperation)` and finally commit it `transactionManager.tryCommit(txn1)`.
-
-
-         Configuration conf = HBaseConfiguration.create();
-         TransactionManager tm = new TransactionManager(conf);
-         TransactionalTable tt = new TransactionalTable(conf, TEST_TABLE);
-         
-         TransactionState t1 = tm.beginTransaction();
-
-         Put put = new Put(row);
-         putt.add(fam, col, data);
-         tt.put(t1, p);
-         
-         ResultScanner rs = tt.getScanner(t1, new Scan().setStartRow(startrow).setStopRow(stoprow));
-         Result r = rs.next();
-         while (r != null) {
-            ...
-            r = rs.next();
-         }
-         tm.tryCommit(t1);
-
+To start using Omid, please read [Getting Started](https://github.com/yahoo/omid/wiki/Getting-Started).
 
 # What the status oracle does?
 
