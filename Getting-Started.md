@@ -72,3 +72,24 @@ You must make sure the Omid jar is available to all region servers and add this 
       <name>hbase.coprocessor.region.classes</name>
       <value>com.yahoo.omid.client.regionserver.Compacter</value>
     </property>
+
+## High Availability
+
+The Status Oracle writes to a Write Ahead Log (WAL) in order to be able to recover from a failure. Currently we only support BookKeeper for this. 
+
+### Setting up BookKeeper
+
+Please refer to the [BookKeeper documentation](http://zookeeper.apache.org/bookkeeper/docs/r4.0.0/) on how to set it up. 
+
+### Running a HA Status Oracle
+
+To run a Highly Available Status Oracle you need to specify the ZooKeeper server in which the Bookies get registered and also that you want to be HA, like this:
+
+    $ java -cp ./target/Omid-0.0.1-SNAPSHOT.jar com.yahoo.omid.tso.TSOServer -port <port> -ha -zk <zk connection string>
+
+There are a couple of parameters you can change, like the ensemble size (-ensemble) and the quorum (-quorum).
+* Ensemble: number of Bookies the Status Oracle is going to use. It has to be <= the total number of bookies started.
+* Quorum: number of replicas for each entry, it has to be <= the ensemble size.
+
+For example you could run 5 Bookies, have an ensemble size of 5 and a quorum of 3, so each write to the WAL is replicated to 3 bookies (which is faster than replicating to all of them).
+
