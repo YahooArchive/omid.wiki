@@ -12,7 +12,7 @@ Now you can add a dependency on `Omid-0.0.1-SNAPSHOT` on your project if you are
 
 You must run the Status Oracle in one server of your cluster. You can either use the script provided in the repository under `bin/omid.sh` or run directly the class TSOServer:
 
-    $ java -cp ./target/Omid-0.0.1-SNAPSHOT.jar com.yahoo.omid.tso.TSOServer <port>
+    $ java -cp ./target/Omid-0.0.1-SNAPSHOT.jar com.yahoo.omid.tso.TSOServer -port <port>
 
 ## Configuration
 
