@@ -1,5 +1,4 @@
-
-# Guidelines
+# Patch Guidelines
 
 * Lines must be shorter than 120 characters
     * Where it makes sense a line could surpass this limit, but only with a good reason
@@ -11,4 +10,10 @@
 * Small, incremental changes accompanied by unit tests.
 * Consisten indentation with the rest of the project (4 spaces)
 
+# What to work on
 
+A general list of items to work on is here. Feel free to come up with you own ideas and discuss them with us on omid-project@googlegroups.com
+
+* Testing
+* Integration with other KeyValue stores (Cassandra, Memcached, ...)
+* Benchmarks against other transactional KV stores (VoltDB...)
