@@ -1,3 +1,4 @@
+If you want to contribute to Omid, please read this page. Here we detail what are our requirements to accept a pull request and what you could work on if interested.
 
 # Patch Guidelines
 
