@@ -91,6 +91,10 @@ The core architecture of the software is described in more detail here: [Technic
 
 The serializablity is provided in the [readWrite](https://github.com/yahoo/omid/tree/readWrite) branch. Check out the details [here](https://github.com/yahoo/omid/wiki/Serializability).
 
+# How about millions transactions per second?
+
+It can be achieved by partitioning the load on multiple status oracles. A proof-of-concept implementation is at [MegaOmid](https://github.com/yahoo/omid/tree/megaOmid) branch. Check out the details [here](https://github.com/yahoo/omid/wiki/MegaOmid).
+
 # How to contribute
 
 If you want to contribute, clone the repository and start hacking. If you want yours changes accepted, please refer to [How to contribute](https://github.com/yahoo/omid/wiki/How-to-contribute).
