@@ -26,11 +26,11 @@ Omid's clients use the usual `hbase-site.xml` for configuration, it needs two ad
      </property>
      <property>
       <name>tso.host</name>
-      <value> the.host.you.run.the.status.oracle.on </value>
+      <value>TSO_HOST</value>
      </property>
      <property>
        <name>tso.port</name>
-       <value> the.port.you.chose.for.the.status.oracle </value>
+       <value>TSO_PORT</value>
      </property>
     </configuration>
 
