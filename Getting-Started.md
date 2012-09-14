@@ -87,9 +87,13 @@ To run a Highly Available Status Oracle you need to specify the ZooKeeper server
 
     $ java -cp ./target/Omid-0.0.1-SNAPSHOT.jar com.yahoo.omid.tso.TSOServer -port <port> -ha -zk <zk connection string>
 
-There are a couple of parameters you can change, like the ensemble size (-ensemble) and the quorum (-quorum).
-* Ensemble: number of Bookies the Status Oracle is going to use. It has to be <= the total number of bookies started.
-* Quorum: number of replicas for each entry, it has to be <= the ensemble size.
+The relevant parameters are:
+* `-ha` Enables high availability
+* `-zk` ZooKeeper ensemble that BookKeeper is using
+
+There are a couple of parameters you can change, like the ensemble and quorum sizes:
+* `-ensemble` Number of Bookies the Status Oracle is going to use. It has to be less than or the same as the total number of bookies started.
+* `-quorum` Number of replicas for each entry, it has to be less than or the same as the ensemble size.
 
 For example you could run 5 Bookies, have an ensemble size of 5 and a quorum of 3, so each write to the WAL is replicated to 3 bookies (which is faster than replicating to all of them).
 
