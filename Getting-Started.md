@@ -83,7 +83,7 @@ Please refer to the [BookKeeper documentation](http://zookeeper.apache.org/bookk
 
 ### Running a HA Status Oracle
 
-To run a Highly Available Status Oracle you need to specify the ZooKeeper server in which the Bookies get registered and also that you want to be HA, like this:
+To run a Highly Available Status Oracle you need to specify the ZooKeeper server in which the Bookies get registered and also that you want to be Highly Available, like this:
 
     $ java -cp ./target/Omid-0.0.1-SNAPSHOT.jar com.yahoo.omid.tso.TSOServer -port <port> -ha -zk <zk connection string>
 
