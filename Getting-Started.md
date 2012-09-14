@@ -62,7 +62,7 @@ To use HBase transactional support the relevant interfaces are `TransactionManag
 
 If you know the maximum number of concurrent transactions that could be modifying a data item at the same time, you could set the maximum number of versions HBase will store to that number (plus some threshold), because Omid needs to have access to that many versions to guarantee Snapshot Isolation.
 
-If this number is not bounded or you don't want risk it, we provide a custom compacter that uses HBase's Coprocessors. You should set the maximum number of versions to infinity (Long.MAX_VALUE) and our compactertakes care of deleting the versions not needed anymore.
+If this number is not bounded or you don't want to take risks, we provide a custom compacter that uses HBase's Coprocessors. You should set the maximum number of versions to infinity (Long.MAX_VALUE) and our compacter takes care of deleting the versions not needed anymore.
 
 ### Configuration
 
