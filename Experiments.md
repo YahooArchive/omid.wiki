@@ -53,3 +53,7 @@ Each read and write into HBase takes 38.8 ms and 1.13 ms on average, respectivel
 
 The commit latency is measured from the moment that the commit request is sent to the status oracle until the moment its response is received.
 The average commit latency is 4.72 ms, which is roughly equal to timeout of sending the recent modifications to BookKeeper (5 ms). If we immediately write to BookKeeper after each commit, the average commit latency is 1.53 ms, which is 1.36 ms more than the latency of requesting a timestamp from the status oracle. The reason is mostly due to persistence of commit data via BookKeeper in multiple remote storages. Although the assigned start timestamps must also be persisted, the timestamp oracle could reserve thousands of timestamps per each write into WAL, and therefore on average servicing timestamps do not incur a persistence cost.
+
+![Scalability per transaction size](http://yahoo.github.com/omid/images/rows-latency-vs-thr.png)
+
+The above graph shows the maximum throughput for different transaction sizes (number of written rows per transaction). With 8 written rows per transaction Omid achieves a maximum throughput of 70K transactions per second, whereas with 32 rows per transactions it achieves around 25K tps.
