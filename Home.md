@@ -1,4 +1,4 @@
-Welcome to the omid wiki! Omid, which stands for Optimistically transaction Management In Data stores, is an open-source project started at Yahoo!.
+Welcome to the Omid wiki! Omid, which stands for Optimistically transaction Management In Data stores, is an open-source project started at Yahoo!.
 Here, we walk you through the architecture of CrSO in omid project and explain how you could use it.
 
 # Usage
