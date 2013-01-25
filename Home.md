@@ -92,6 +92,7 @@ If you want to contribute, clone the repository and start hacking. If you want y
 # Contributors
 
 * Daniel Gómez Ferro (dgomezferro@yahoo.es)
+* Francisco Perez-Sorrosal (fperez at yahoo-inc.com)
 * Flavio Junqueira (fpj@apache.org)
 * Ivan B. Kelly (... at yahoo-inc.com)
 * Benjamin Reed (... at yahoo-inc.com)
