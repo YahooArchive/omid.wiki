@@ -96,7 +96,7 @@ If you want to contribute, clone the repository and start hacking. If you want y
 * Flavio Junqueira (fpj@apache.org)
 * Ivan B. Kelly (... at yahoo-inc.com)
 * Benjamin Reed (... at yahoo-inc.com)
-* Maysam Yabandeh (firstname at yahoo-inc.com)
+* Maysam Yabandeh (myabandeh at qf.org.qa)
 
 # Contact
 
