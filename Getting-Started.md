@@ -1,5 +1,4 @@
-# Getting Started
-Here you'll find out the required resources to add transactions to your applications with Omid.
+Here you can find the resources to integrate Omid transactions within your applications.
 
 * [[Installation]]
 * [[Basic Examples]]

@@ -1,8 +1,6 @@
-# Basic Examples
+This section guides the developer of Omid-based transactional applications over the different steps required to execute multi-row transactions on HBase and the different APIs involved in the process.
 
-This section shows the developer of Omid-based transactional applications the different steps required to perform transactional operations on HBase and the different APIs involved in the process.
-
-[Click here to go directly to a complete example](##Complete Example)
+[Click here to go directly to a complete example](#complete-example)
 
 ## Obtaining the Transaction Manager
 
