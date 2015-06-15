@@ -6,5 +6,6 @@
 * [[Technical Documentation]]
   * [[Omid Components]]
   * [[Basic Algorithm]]
-  * [[Client Failure Management]]
+  * [[Management of Client Failures]]
+  * [[Evolution of Omid Architecture]]
 * [[Contact]]
