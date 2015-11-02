@@ -1,4 +1,4 @@
-![Omid Logo](wiki/images/omid-logo.pdf)
+![Omid Logo](wiki/images/omid-logo.png)
 
 Omid is a lock-free centralized transaction manager designed for providing transactions to big data stores such as HBase.
 
