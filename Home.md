@@ -1,3 +1,5 @@
+![Omid Logo](wiki/images/omid-logo.pdf)
+
 Omid is a lock-free centralized transaction manager designed for providing transactions to big data stores such as HBase.
 
 The project started a Yahoo Labs back in 2011 and has been evolving internally since then.
