@@ -7,9 +7,9 @@ Omid provides ACID transactions with [Snapshot Isolation](https://github.com/yah
 
 For a detailed picture of the Omid architecture, please refer to the [Omid Components](https://github.com/yahoo/omid/wiki/Omid-Components) section in the technical documentation.
 
-### Quick Overview to Omid: Transactional Contexts and Operations
+### Transactional Contexts and Operations with Omid
 
-Applications requiring transactions will use the interfaces provided by the Omid _Transactional Client_.
+As stated above, applications requiring transactions will use the interfaces provided by the Omid _Transactional Client_.
 
 When starting a transaction, the Omid _Transactional Client_ requests a _start timestamp_ from the _TSO_. This timestamp marks the beginning of a transactional context, that is, a transaction. From that point on, the client application can perform transactional read and write operations on the data source:
 
