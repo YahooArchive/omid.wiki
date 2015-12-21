@@ -2,6 +2,7 @@
 
 * [[About Omid]] 
 * [[Getting Started]]
+  * [[Installation]] 
   * [[Basic Examples]] 
 * [[Technical Documentation]]
   * [[Omid Components]]
