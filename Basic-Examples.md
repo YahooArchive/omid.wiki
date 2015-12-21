@@ -193,7 +193,7 @@ public class Example {
             Get get = new Get(exampleRow);
             get.add(family, qualifier);
             Result txGetResult = txTable.get(tx, get);
-            byte[] value = txGetResult.getValue(family, qualifier);
+            byte[] retrievedValue = txGetResult.getValue(family, qualifier);
 
             // Add a condition in the application logic to show explicit transaction
             // aborts just for illustrative purposes
