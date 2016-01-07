@@ -20,9 +20,18 @@ $ git clone git@github.com:yahoo/omid.git
 $ cd omid
 $ mvn clean install assembly:single
 ```
-This will generate a binary package containing all dependencies for the TSO in tso-server/target/tso-server-<VERSION>-bin.tar.gz. You can use `-DskipTests` in the maven command to avoid passing the test suite.
+This will generate a binary package containing all dependencies for the TSO in tso-server/target/tso-server-\<VERSION\>-bin.tar.gz. You can use `-DskipTests` in the maven command to avoid passing the test suite. Unit tests coverage is quite extensive and take a while to run on each build (~40min at the moment of writing). So, consider using
+`mvn clean install -DskipTests` to speed temporal builds. Note that `-Dmaven.test.skip=true` [is NOT an equivalent][1].
 
 As an alternative to clone the project, you can download the required version for the TSO tar.gz package from the [release repository](https://bintray.com/yahoo/maven/omid/view).
+
+[ ![Build Status](https://travis-ci.org/yahoo/omid.svg?branch=master) ](https://travis-ci.org/yahoo/omid)
+
+[ ![Coverage Status](https://coveralls.io/repos/yahoo/omid/badge.svg?branch=master&service=github) ](https://coveralls.io/github/yahoo/omid?branch=master)
+
+[ ![Download Latest Version](https://api.bintray.com/packages/yahoo/maven/omid/images/download.svg) ](https://bintray.com/yahoo/maven/omid/_latestVersion) 
+
+You can also see the [build history here][2].
 
 ### 3. Extract the TSO Package
 
@@ -157,3 +166,6 @@ alter 'MY_TX_TABLE', { NAME => 'MY_CF', METADATA =>  {'OMID_ENABLED' => 'true'}}
 ```
 enable 'MY_TX_TABLE'
 ```
+
+[1]: http://ericlefevre.net/wordpress/2008/02/21/skipping-tests-with-maven/
+[2]: https://github.com/yahoo/omid/tags
