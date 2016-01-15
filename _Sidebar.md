@@ -10,5 +10,5 @@
   * [[Management of Client Failures]]
   * [[Evolution of Omid Architecture]]
 * [[Contributing]]
-  * [[Code Style]]
+  * [[Code Guide and Style]]
 * [[Contact]]
