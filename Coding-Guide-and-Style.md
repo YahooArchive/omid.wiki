@@ -24,8 +24,9 @@ Omid coding style shoud follow [Oracle's Code Conventions for Java](http://www.o
   * Tabs not allowed
 * Always use curly braces for code blocks, even for single-line 'ifs' and 'elses'
 * Do not include @author tags in any javadoc
+* Use TestNG for testing
 * Import ordering and spacing:
-  * Try to organize imports alphabetically with this format:
+  * Try to organize imports alphabetically in blocks with this format:
     * A first block of imports from external libraries
     * A second block of imports from Java libraries
     * Finally a third block with `static` imports
@@ -37,14 +38,16 @@ Omid coding style shoud follow [Oracle's Code Conventions for Java](http://www.o
     import com.yahoo.statemachine.StateMachine.Fsm;
     import com.yahoo.statemachine.StateMachine.State;
     import org.apache.commons.configuration.Configuration;
-    ...
-
     import org.slf4j.Logger;
     import org.slf4j.LoggerFactory;
+    ...
+
+    import java.io.IOException;
+    import java.net.InetSocketAddress;
+    import java.util.ArrayDeque;
     ...
 
     import static com.yahoo.omid.ZKConstants.CURRENT_TSO_PATH;
     import static com.yahoo.omid.zk.ZKUtils.provideZookeeperClient;
     ...
     ```
-* Use TestNG for testing
