@@ -9,4 +9,6 @@
   * [[Basic Algorithm]]
   * [[Management of Client Failures]]
   * [[Evolution of Omid Architecture]]
+* [[Contributing]]
+  * [[Code Style]]
 * [[Contact]]
