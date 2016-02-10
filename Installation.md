@@ -44,7 +44,7 @@ $ cd tso-server-<VERSION>
 Ensure that the setting for hbase.zookeeper.quorum in conf/hbase-site.xml points to your zookeeper instance, and create the Timestamp Table and the Commit Table using the omid.sh script included in the bin directory of the tso server:
       
 ```sh
-$ bin/omid.sh create-hbase-commit-table -numSplits 16
+$ bin/omid.sh create-hbase-commit-table -numRegions 16
 $ bin/omid.sh create-hbase-timestamp-table
 ```
 
