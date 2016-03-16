@@ -183,13 +183,8 @@ public class Example {
 
     public static void main(String[] args) throws Exception {
 
-        Configuration conf = HBaseConfiguration.create();
-
-        try (TransactionManager tm = HBaseTransactionManager.newBuilder()
-                                                            .withConfiguration(conf)
-                                                            .build(),
-             TTable txTable = new TTable(conf, "EXAMPLE_TABLE")) {
-
+        try (TransactionManager tm = HBaseTransactionManager.newInstance();
+             TTable txTable = new TTable("EXAMPLE_TABLE")) {
 
             Transaction tx = tm.begin();
             System.out.printl("Transaction started");
