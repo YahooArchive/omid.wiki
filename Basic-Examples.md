@@ -164,8 +164,6 @@ This example summarizes the steps described above.
 
 ```java
 
-import org.apache.hadoop.conf.Configuration;
-import org.apache.hadoop.hbase.HBaseConfiguration;
 import org.apache.hadoop.hbase.client.Put;
 import org.apache.hadoop.hbase.util.Bytes;
 import com.yahoo.omid.transaction.HBaseTransactionManager;
