@@ -4,44 +4,49 @@ This section guides the developer of Omid-based transactional applications over 
 
 ## Obtaining the Transaction Manager
 
-In order to use transactions, a client application needs to create an instance of the `TransactionManager` interface with is part of the Transactional Client described in the architecture (See section [[About Omid]]). The current Omid version offers an implementation of a transaction manager for HBase.
+In order to use transactions, a client application needs to create an instance of the `TransactionManager` interface with is part of the Transactional Client described in the architecture (See section [[About Omid]]). The current Omid version offers an implementation of a transaction manager for HBase. Please, make sure `core-site.xml` and `hbase-site.xml` HBase configuration files are present in the CLASSPATH of your client application.
 
 To create a transaction manager just add the following code to your application:
 
 ```java
 
     ...
-    Configuration conf = HBaseConfiguration.create();
-    TransactionManager tm = HBaseTransactionManager.newBuilder()
-                                                   .withConfiguration(conf)
-                                                   .build();
+    TransactionManager tm = HBaseTransactionManager.newInstance();
     ...
 
 ```
 
-If nothing is specified in the configuration parameters, the client will try to find a connection to the `TSOServer` instance checking two different locations in this order:
+If nothing is specified, the HBase transaction manager instance is created with default configuration settings loaded from the `default-hbase-omid-client-config.yml` file included in the HBase Omid client jar. To change the client default settings, there are two possibilities:
 
-1. First it will look for a TSOServer instance published through ZooKeeper (ZK). Unless specific configuration is provided, it will look for a ZK instance running in `localhost:2181` and will try to find the host:port of the `TSOServer` there.
-2. If no ZK instance is found, then the client will check for the host and port address of the TSOServer instance passed as parameters in the configuration. By default those parameters are set to `localhost:1234`.
+1) Put the specific configuration settings in a file named `hbase-omid-client-config.yml` and include it in the CLASSPATH. The file has the following format:
+```yaml
 
-To set up specific configuration for locating the `TSOServer`, please proceed like this:
+#HBase related
+commitTableName: MY_OWN_OMID_COMMIT_TABLE_NAME
+
+#TSO/ZK connection
+omidClientConfiguration: !!com.yahoo.omid.tsoclient.OmidClientConfiguration
+    connectionType: !!com.yahoo.omid.tsoclient.OmidClientConfiguration$ConnType ZK
+    connectionString: "my_zk_cluster_conn_string"
+
+#Instrumentation
+metrics: !!com.yahoo.omid.metrics.NullMetricsProvider [ ]
+
+```
+2) Create an instance of the `HBaseOmidClientConfiguration` class in the application code and pass it in the creation of the transaction manager instance:
 
 ```java
-
+    ...    
+    HBaseOmidClientConfiguration omidClientConfiguration = new HBaseOmidClientConfiguration();
+    omidClientConfiguration.setConnectionType(DIRECT);
+    omidClientConfiguration.setConnectionString("my_tso_server_host:54758");
+    omidClientConfiguration.setRetryDelayMs(3000);
+    
+    TransactionManager tm = HBaseTransactionManager.newInstance(omidClientConfiguration);
     ...
-
-    Configuration conf = HBaseConfiguration.create();
-
-    // Configure the ZK cluster location to look for the TSOServer's host:port
-	conf.set("tso.zkcluster", "my_zk_instance_host:my_zk_instance_port");
-
-    // Configure directly the host:port of the TSOServer instance
-	conf.set("tso.host", "my_tso_host");
-    conf.setInt("tso.port", <my_tso_port>);
-
-    ...
-
 ```
+
+Please, refer to the [ConfigurationExample](https://github.com/yahoo/omid/blob/master/examples/src/main/java/com/yahoo/omid/examples/ConfigurationExample.java) in the source code to experiment with the configuration options.
 
 ## Creating Transactions
 
@@ -58,7 +63,7 @@ In order to create a transaction the `TransactionManager.begin()` method is used
     ...
 ```
 
-The transansaction manager will return an instance of the `Transaction` interface representing the recently created transaction. This instance is necessary to instruct the operations on the data source, in which transactional context they should operate (See next section).
+The transaction manager will return an instance of the `Transaction` interface representing the recently created transaction. This instance is necessary to instruct the operations on the data source, in which transactional context they should operate (See next section).
 
 ## Executing Transactional Operations
 
