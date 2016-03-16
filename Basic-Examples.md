@@ -160,7 +160,7 @@ A transaction can also be specifically aborted, for example if something goes wr
 
 ## Complete Example
 
-This example summarizes the steps described above.
+The following example summarizes the steps described above.
 
 ```java
 
@@ -218,3 +218,5 @@ public class Example {
 }
 
 ```
+
+The `examples` module contains [complete examples](https://github.com/yahoo/omid/tree/master/examples/src/main/java/com/yahoo/omid/examples) showing the Omid functionality that can be executed in your Omid+HBase environment. Just clone the Omid project, go to the `examples` module and execute `mvn clean package` to create a tar.gz file that includes all the examples. In order to execute each example, just execute the `run.sh` script and follow the instructions.
