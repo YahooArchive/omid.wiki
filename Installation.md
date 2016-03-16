@@ -91,8 +91,6 @@ first parameter in the transactional aware methods (e.g. `put(Transaction tx, Pu
 Below is provided a sample application accessing data transactionally. Its a dummy application that writes two cells in two different rows of a table in a transactional context, but is enough to show how the different Omid client APIs are used. A detailed explanation of the client interfaces can be found in the [Basic Examples](https://github.com/yahoo/omid/wiki/Basic-Examples) section.
 
 ```java
-import org.apache.hadoop.conf.Configuration;
-import org.apache.hadoop.hbase.HBaseConfiguration;
 import org.apache.hadoop.hbase.client.Put;
 import org.apache.hadoop.hbase.util.Bytes;
 import com.yahoo.omid.transaction.HBaseTransactionManager;
@@ -100,41 +98,54 @@ import com.yahoo.omid.transaction.TTable;
 import com.yahoo.omid.transaction.Transaction;
 import com.yahoo.omid.transaction.TransactionManager;
 
-
 public class OmidExample {
+
+    public static final byte[] family = Bytes.toBytes("MY_CF");
+    public static final byte[] qualifier = Bytes.toBytes("MY_Q");
+
     public static void main(String[] args) throws Exception {
-        Configuration conf = HBaseConfiguration.create();
-        conf.set("tso.host", "localhost");
-        conf.setInt("tso.port", 54758);
 
-        TransactionManager tm = HBaseTransactionManager.newBuilder()
-                                                       .withConfiguration(conf)
-                                                       .build();
+        try (TransactionManager tm = HBaseTransactionManager.newInstance();
+             TTable txTable = new TTable("MY_TX_TABLE")) {
 
-        TTable tt = new TTable(conf, "MY_TX_TABLE");
-        byte[] exampleRow1 = Bytes.toBytes("EXAMPLE_ROW1");
-        byte[] exampleRow2 = Bytes.toBytes("EXAMPLE_ROW2");
-        byte[] family = Bytes.toBytes("MY_CF");
-        byte[] qualifier = Bytes.toBytes("foo");
-        byte[] dataValue1 = Bytes.toBytes("val1");
-        byte[] dataValue2 = Bytes.toBytes("val2");
+            Transaction tx = tm.begin();
 
-        Transaction tx = tm.begin();
-        Put row1 = new Put(exampleRow1);
-        row1.add(family, qualifier, dataValue1);
-        tt.put(tx, row1);
-        Put row2 = new Put(exampleRow2);
-        row2.add(family, qualifier, dataValue2);
-        tt.put(tx, row2);
-        tm.commit(tx);
+            Put row1 = new Put(Bytes.toBytes("EXAMPLE_ROW1"));
+            row1.add(family, qualifier, Bytes.toBytes("val1"));
+            txTable.put(tx, row1);
 
-        tt.close();
-        tm.close();
+            Put row2 = new Put(Bytes.toBytes("EXAMPLE_ROW2"));
+            row2.add(family, qualifier, Bytes.toBytes("val2"));
+            txTable.put(tx, row2);
+
+            tm.commit(tx);
+
+        }
+
     }
+
 }
 ``` 
 
-To run the application, make sure `core-site.xml` and `hbase-site.xml` for your HBase cluster are present in your CLASSPATH. You will need to set `tso.host` and `tso.port` appropriately. Also, you will need to create a HBase table "MY_TX_TABLE", with column family "MY_CF", and with `TTL` disabled and `VERSIONS` set to `Integer.MAX_VALUE`. For example using the HBase shell:
+To run the application, make sure `core-site.xml` and `hbase-site.xml` for your HBase cluster are present in your CLASSPATH. The default configuration settings for the Omid client are loaded from the `default-hbase-omid-client-config.yml` file. In order to change the client default settings, you can either; 1) put your specific configuration settings in a file named `hbase-omid-client-config.yml` and include it in the CLASSPATH; or 2) do it programmatically in the application code by creating an instance of the `HBaseOmidClientConfiguration` class and passing it in the creation of the transaction manager:
+
+```java
+    import com.yahoo.omid.transaction.HBaseOmidClientConfiguration;
+
+    ...
+    
+    HBaseOmidClientConfiguration omidClientConfiguration = new HBaseOmidClientConfiguration();
+    omidClientConfiguration.setConnectionType(DIRECT);
+    omidClientConfiguration.setConnectionString("my_tso_server_host:54758");
+    omidClientConfiguration.setRetryDelayMs(3000);
+    
+    try (TransactionManager tm = HBaseTransactionManager.newInstance(omidClientConfiguration);
+             TTable txTable = new TTable("MY_TX_TABLE")) {
+    
+    ...
+```
+
+Also, you will need to create a HBase table "MY_TX_TABLE", with column family "MY_CF", and with `TTL` disabled and `VERSIONS` set to `Integer.MAX_VALUE`. For example using the HBase shell:
 ```
 create 'MY_TX_TABLE', {NAME => 'MY_CF', VERSIONS => '2147483647', TTL => '2147483647'}
 ```
