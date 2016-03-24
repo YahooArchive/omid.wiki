@@ -18,7 +18,7 @@ Then start HBase in [standalone mode](https://hbase.apache.org/book.html#quickst
 ```sh
 $ git clone git@github.com:yahoo/omid.git
 $ cd omid
-$ mvn clean install assembly:single
+$ mvn clean install
 ```
 This will generate a binary package containing all dependencies for the TSO in tso-server/target/tso-server-\<VERSION\>-bin.tar.gz. 
 
