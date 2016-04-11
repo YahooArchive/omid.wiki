@@ -6,6 +6,7 @@ Below are instructions to quickly set up an environment to test Omid in your loc
 
 1. Java 7
 2. HBase 0.98
+3. Protobuf 2.5.0
 
 ## TSO Setup
 
